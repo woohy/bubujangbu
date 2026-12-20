@@ -24,6 +24,16 @@ input[type=number]{width:96px;text-align:right}button{cursor:pointer}
 .mo b{display:block;margin-bottom:3px}.mo.key{border-color:var(--red);border-width:2px}.ev{display:block}.ev.d{text-decoration:line-through;color:var(--sub)}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:4px;margin:4px 0 8px}.mgrid label{display:block;margin:0;font-size:12px;color:var(--sub)}.mgrid input{width:100%}
 .p0{border-left:4px solid var(--red)}.p1{border-left:4px solid var(--blue)}.chk{display:flex;justify-content:flex-start;gap:8px}
+
+html{-webkit-text-size-adjust:100%}nav button{flex:none}button[data-add]{margin-top:4px}
+.item{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}.item.p0{border-left:4px solid var(--red)}.item.p1{border-left:4px solid var(--blue)}
+.r1{display:flex;gap:8px}.r1 .nm{flex:1;width:100%;font-weight:600;font-size:16px}.r1 button{flex:none;width:40px}
+.r2{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px}.r2 select,.r2 input{width:100%;text-align:left}.r2 input[type=number]{text-align:right}
+label.f{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;margin:0;font-size:12px;color:var(--sub)}label.f b{color:var(--ink);font-size:15px;padding:4px 0}
+.mgrid{margin-top:8px}.mgrid input{text-align:right}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}.kv span:last-child{text-align:right}
+.scroll table{min-width:420px}
+@media(max-width:600px){.stack,.stack tbody,.stack tr,.stack th,.stack td{display:block;width:100%;min-width:0}.stack tr{padding:8px 0;border-bottom:1px solid var(--line)}.stack th,.stack td{border:0;padding:2px 0;white-space:normal!important}.stack th{font-weight:600}h1{font-size:1.7rem}main{padding:16px 12px}}
 </style></head><body>
 <nav id="nav"></nav>
 <main>
@@ -35,18 +45,18 @@ input[type=number]{width:96px;text-align:right}button{cursor:pointer}
 <div class="box warn"><b>먼저 정할 것: 혼인신고 날짜</b><br>2026년 12월 31일까지 신고하면 혼인세액공제(1인 50만원, 낼 세금이 있어야 받음), 2027년 신고분은 혼인지원금(부부 100만원, 소득 무관, 2027년 하반기 지급 목표)이에요. 금액이 같아 세액공제 때문에 서두를 필요는 없어요. 3월 동거 때 신혼 전세대출이 필요하면 신고를 앞당기는 것을 검토하세요.</div>
 <p></p><div class="cal" id="cal"></div><p></p><div class="box" id="todo"></div></section>
 
-<section id="s-inc"><h2>소득</h2><div class="box"><small>항목마다 ‘월평균’ 또는 ‘월별’ 입력을 고를 수 있어요. 월급·상여금·복지포인트는 과세, 식대 같은 비과세는 세금 계산에서 빠져요.</small><div class="scroll"><table><tbody id="inc"></tbody></table></div><button data-add="inc">소득 항목 추가</button></div></section>
+<section id="s-inc"><h2>소득</h2><div class="box"><small>항목마다 ‘월평균’ 또는 ‘월별’ 입력을 고를 수 있어요. 월급·상여금·복지포인트는 과세, 식대 같은 비과세는 세금 계산에서 빠져요.</small><div id="inc"></div><button data-add="inc">소득 항목 추가</button></div></section>
 
-<section id="s-ex"><h2>지출</h2><div class="box"><div class="scroll"><table><tbody id="ex"></tbody></table></div><button data-add="ex">지출 항목 추가</button>
+<section id="s-ex"><h2>지출</h2><div class="box"><div id="ex"></div><button data-add="ex">지출 항목 추가</button>
 <label>공동지출 나누는 법<select id="split"><option value="income">실수령액 비율대로</option><option value="half">반반</option></select></label></div></section>
 
-<section id="s-as"><h2>우리의 자산</h2><div class="box"><div class="scroll"><table><tbody id="as"></tbody></table></div><button data-add="as">자산 항목 추가</button><div id="asSum"></div></div></section>
+<section id="s-as"><h2>우리의 자산</h2><div class="box"><div id="as"></div><button data-add="as">자산 항목 추가</button><div id="asSum"></div></div></section>
 
 <section id="s-sum"><h2>우리 집 한 달</h2><div class="box" id="sum" aria-live="polite"></div></section>
 <section id="s-tax"><h2>2027년 세금·4대보험 추정</h2><div class="box"><div class="scroll"><table id="tax"></table></div>
 <small>연 단위 간이 추정. 본인 기본공제, 4대보험, 근로소득·표준세액공제, 월세공제만 반영했고 카드·연금·청약 공제는 뺐어요. 국민연금 5%, 건강보험 3.595%, 장기요양은 건보료의 13.9%, 고용보험 1.0%(인상 예정안). 실제 월급명세서와 다를 수 있어요.</small></div></section>
 
-<section id="s-ben"><h2>우리가 받을 수 있을까</h2><div class="box"><label>전세보증금 예정액<input type="number" id="dep"></label><div class="scroll"><table id="ben"></table></div>
+<section id="s-ben"><h2>우리가 받을 수 있을까</h2><div class="box"><label>전세보증금 예정액<input type="number" id="dep"></label><div class="scroll"><table id="ben" class="stack"></table></div>
 <small>소득과 보증금만 본 1차 확인이에요. 무주택, 세대주, 순자산, 나이 요건은 <a href="https://enhuf.molit.go.kr" target="_blank" rel="noopener">기금e든든</a>과 서울주거포털에서 확인하세요. 서울 거주를 가정했어요.</small></div></section>
 
 <section id="s-name"><h2>명의·증여 가이드</h2><div class="box"><small>2026년 12월 20일 기준 조사 내용이에요. 일반 원칙이라 개별 사정에 따라 달라지니, 큰 금액이나 집 매매 전에는 세무사에게 확인하세요.</small>
@@ -79,7 +89,7 @@ input[type=number]{width:96px;text-align:right}button{cursor:pointer}
 <li>월세 세액공제와 월세 현금영수증 소득공제는 동시에 받을 수 없어요. 세액공제 대상이 아니면 홈택스에서 월세 현금영수증을 신청하세요.</li></ul></details>
 <p><small>출처: <a href="https://www.imaeil.com/page/view/2026101518400608899" target="_blank" rel="noopener">매일신문, 축의금 증여세</a> · <a href="https://www.seoul.co.kr/news/plan/taxtech/2026/06/22/20260622500176" target="_blank" rel="noopener">서울신문, 방명록 보관</a> · <a href="https://enjoytax.net/blog/spouse-gift-deduction-carryover-taxation" target="_blank" rel="noopener">배우자 증여공제·이월과세</a> · <a href="https://theinfohunter.com/?p=1420" target="_blank" rel="noopener">월세공제 명의·주소 요건</a> · <a href="https://www.segye.com/newsView/20261216510778" target="_blank" rel="noopener">세계일보, 2026 귀속 월세 공제 변경</a>. 민간·언론 정리 자료가 포함돼 있어요.</small></p></div></section>
 
-<section id="s-law"><h2>2027년에 달라지는 것</h2><div class="box"><table>
+<section id="s-law"><h2>2027년에 달라지는 것</h2><div class="box"><table class="stack">
 <tr><th>월세 공제</th><td>한도가 연 1,400만원으로 늘어요. 총급여 8,000만원 이하 무주택자, 공제율 15~17%(15~34세 청년은 17%). 2027년 1월 이후 낸 월세부터 적용.</td></tr>
 <tr><th>카드 공제</th><td>총급여 25%까지는 혜택 좋은 신용카드, 넘는 부분은 체크카드·현금영수증(30%). 대중교통 40% 우대는 2027년 사용분부터 없어지고 추가 한도도 줄어요.</td></tr>
 <tr><th>복지포인트</th><td>민간기업은 보통 과세 근로소득이에요. 공무원 등은 다를 수 있으니 급여명세서로 확인하세요.</td></tr>
@@ -126,16 +136,20 @@ const sum=r[0].t+r[1].t,mn=Math.min(r[0].t,r[1].t),mx=Math.max(r[0].t,r[1].t),d=
 const b=[['신혼부부 버팀목 전세',(sum<=7500||mn<=5000)&&d<=40000,'합산 7,500만원 이하(넘어도 신청인 5,000만원 이하면 가산금리로 가능), 보증금 4억 이하, 한도 2.5억, 연 1.9~3.3%. 혼인신고 또는 3개월 내 결혼 예정'],['신혼 디딤돌(집 구입)',sum<=8500,'합산 8,500만원 이하, 주택 6억 이하, 한도 3.2억, 연 2.85~4.15%'],['서울 신혼 전세 이자지원',sum<=13000&&d<=70000,'합산 1.3억 이하, 보증금 7억 이하, 대출 3억까지. 예비부부는 6개월 내 결혼 예정'],['월세 세액공제',mn<=8000&&mx>0,'총급여 8,000만원 이하인 계약자']];
 $('ben').innerHTML=b.map(x=>`<tr><th>${x[0]}</th><td style="white-space:nowrap;color:var(${x[1]?'--blue':'--red'})"><b>${x[1]?'검토 가능':'기준 초과'}</b></td><td>${x[2]}</td></tr>`).join('');
 const cs={},ws={신부:0,신랑:0,공동:0};let nw=0;S.as.forEach(a=>{const v=(+a.v||0)*(a.c.startsWith('부채')?-1:1);cs[a.c]=(cs[a.c]||0)+v;ws[a.w]+=v;nw+=v});
-$('asSum').innerHTML=`<p class="big">순자산 ${f(nw)}</p><div class="scroll"><table>${CAT.filter(c=>cs[c]).map(c=>`<tr><td>${c}</td><td class="n">${f(cs[c])}</td></tr>`).join('')}<tr><th>소유자별</th><td class="n">${S.nick[0]} ${f(ws.신부)} · ${S.nick[1]} ${f(ws.신랑)} · 공동 ${f(ws.공동)}</td></tr></table></div>`;
+$('asSum').innerHTML=`<p class="big">순자산 ${f(nw)}</p>${CAT.filter(c=>cs[c]).map(c=>`<div class="kv"><span>${c}</span><span>${f(cs[c])}</span></div>`).join('')}<div class="kv"><span>${S.nick[0]}</span><span>${f(ws.신부)}</span></div><div class="kv"><span>${S.nick[1]}</span><span>${f(ws.신랑)}</span></div><div class="kv"><span>공동</span><span>${f(ws.공동)}</span></div>`;
 $('cal').innerHTML=CM.map(c=>{const ev=T.map((t,i)=>[t,i]).filter(x=>x[0][0]==c),k=ev.some(x=>x[0][2]=='k');return`<div class="mo${k?' key':''}"><b>${c.slice(0,4)}.${c.slice(5)}${c=='2027-03'?' 동거':c=='2027-12'?' 결혼':''}</b>${ev.map(x=>`<span class="ev${S.done[x[1]]?' d':''}">${esc(x[0][1])}</span>`).join('')}</div>`}).join('');
 try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const sel=(o,v,a)=>`<select ${a}>${o.map(x=>`<option${x==v?' selected':''}>${x}</option>`).join('')}</select>`;
 function form(){
-const mg=(l,i,e)=>`<tr><td colspan="6"><div class="mgrid">${M.map(m=>`<label>${m+1}월<input type="number" data-l="${l}" data-i="${i}" data-m="${m}" value="${e.mo[m]}"></label>`).join('')}</div></td></tr>`;
-const head=(l,i,e,extra)=>`<td><input aria-label="항목명" data-l="${l}" data-i="${i}" data-k="n" value="${esc(e.n)}" style="width:100%"></td>${extra}<td>${sel(['월평균','월별'],e.mode=='avg'?'월평균':'월별',`aria-label="입력 방식" data-l="${l}" data-i="${i}" data-k="mode"`)}</td><td class="n">${e.mode=='avg'?`<input type="number" aria-label="월평균" data-l="${l}" data-i="${i}" data-k="avg" value="${e.avg}">`:`<small>연 ${f(yr(e))}</small>`}</td><td><button data-del="${l}:${i}" aria-label="삭제">×</button></td>`;
-$('inc').innerHTML=S.inc.map((e,i)=>`<tr class="p${e.o}">`+head('inc',i,e,`<td>${sel(S.nick,S.nick[e.o],`aria-label="소유자" data-l="inc" data-i="${i}" data-k="o"`)}</td><td>${sel(KI,e.k,`aria-label="종류" data-l="inc" data-i="${i}" data-k="k"`)}</td>`)+'</tr>'+(e.mode=='avg'?'':mg('inc',i,e))).join('');
-$('ex').innerHTML=S.ex.map((e,i)=>'<tr>'+head('ex',i,e,`<td>${sel(['공동','신부','신랑'],e.w,`aria-label="부담" data-l="ex" data-i="${i}" data-k="w"`)}</td><td></td>`)+'</tr>'+(e.mode=='avg'?'':mg('ex',i,e))).join('');
-$('as').innerHTML=S.as.map((e,i)=>`<tr><td><input aria-label="자산명" data-l="as" data-i="${i}" data-k="n" value="${esc(e.n)}" style="width:100%"></td><td>${sel(['신부','신랑','공동'],e.w,`aria-label="소유자" data-l="as" data-i="${i}" data-k="w"`)}</td><td>${sel(CAT,e.c,`aria-label="분류" data-l="as" data-i="${i}" data-k="c"`)}</td><td class="n"><input type="number" aria-label="금액" data-l="as" data-i="${i}" data-k="v" value="${e.v}"></td><td><button data-del="as:${i}" aria-label="삭제">×</button></td></tr>`).join('');
+const mg=(l,i,e)=>`<div class="mgrid">${M.map(m=>`<label class="f">${m+1}월<input type="number" inputmode="decimal" data-l="${l}" data-i="${i}" data-m="${m}" value="${e.mo[m]}"></label>`).join('')}</div>`;
+const fl=(t,h)=>`<label class="f">${t}${h}</label>`;
+const del=(l,i)=>`<button data-del="${l}:${i}" aria-label="삭제">×</button>`;
+const nm=(l,i,e)=>`<input class="nm" aria-label="항목명" placeholder="항목명" data-l="${l}" data-i="${i}" data-k="n" value="${esc(e.n)}">`;
+const modeF=(l,i,e)=>fl('입력 방식',sel(['월평균','월별'],e.mode=='avg'?'월평균':'월별',`data-l="${l}" data-i="${i}" data-k="mode"`))+(e.mode=='avg'?fl('월평균(만원)',`<input type="number" inputmode="decimal" data-l="${l}" data-i="${i}" data-k="avg" value="${e.avg}">`):fl('연 합계',`<b>${f(yr(e))}</b>`));
+const card=(l,i,e,cls,fields)=>`<div class="item ${cls}"><div class="r1">${nm(l,i,e)}${del(l,i)}</div><div class="r2">${fields}</div>${e.mode=='mo'?mg(l,i,e):''}</div>`;
+$('inc').innerHTML=S.inc.map((e,i)=>card('inc',i,e,'p'+e.o,fl('소유자',sel(S.nick,S.nick[e.o],`data-l="inc" data-i="${i}" data-k="o"`))+fl('종류',sel(KI,e.k,`data-l="inc" data-i="${i}" data-k="k"`))+modeF('inc',i,e))).join('');
+$('ex').innerHTML=S.ex.map((e,i)=>card('ex',i,e,'',fl('부담',sel(['공동','신부','신랑'],e.w,`data-l="ex" data-i="${i}" data-k="w"`))+modeF('ex',i,e))).join('');
+$('as').innerHTML=S.as.map((e,i)=>`<div class="item"><div class="r1">${nm('as',i,e)}${del('as',i)}</div><div class="r2">${fl('소유자',sel(['신부','신랑','공동'],e.w,`data-l="as" data-i="${i}" data-k="w"`))}${fl('분류',sel(CAT,e.c,`data-l="as" data-i="${i}" data-k="c"`))}${fl('금액(만원)',`<input type="number" inputmode="decimal" data-l="as" data-i="${i}" data-k="v" value="${e.v}">`)}</div></div>`).join('');
 $('todo').innerHTML=T.map((t,i)=>`<label class="chk"><input type="checkbox" data-t="${i}" ${S.done[i]?'checked':''}><span><b>${t[0]}</b> ${esc(t[1])}</span></label>`).join('')}
 document.addEventListener('input',ev=>{const t=ev.target,d=t.dataset;if(d.t!=null){S.done[d.t]=t.checked;render();return}
 if(t.id){S[t.id]=t.type=='number'?+t.value:t.value;render();return}if(!d.l)return;const e=S[d.l][d.i];let v=t.type=='number'?+t.value:t.value;
