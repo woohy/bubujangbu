@@ -1,0 +1,149 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>쀼장부</title>
+<meta name="claude:search" content="예비부부용 가계부 겸 자산표. 두 사람의 소득과 지출을 월평균 또는 월별로 입력하고 자산을 정리하면 2027년 세금, 4대보험, 저축 여력, 신혼부부 혜택 해당 여부와 결혼 준비 일정을 보여준다.">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f4;--card:#fff;--ink:#1d2733;--sub:#5b6673;--line:#d8dedc;--red:#b23a55;--blue:#2d5f8b;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a21;--card:#1d252e;--ink:#eef1f3;--sub:#a5b0bb;--line:#34404b;--red:#ee8aa0;--blue:#86b7e3;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141a21;--card:#1d252e;--ink:#eef1f3;--sub:#a5b0bb;--line:#34404b;--red:#ee8aa0;--blue:#86b7e3;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 'IBM Plex Sans KR',sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:11}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+nav button{white-space:nowrap;border:0;background:none;padding:6px 12px;border-radius:16px;font-weight:600;color:var(--ink)}nav button:hover,nav button:focus-visible{background:var(--bg)}
+main{max-width:900px;margin:auto;padding:22px 16px}h1,h2{font-family:'Gowun Batang',serif;line-height:1.35}h1{margin:0;font-size:2.1rem}h2{font-size:1.3rem;margin:34px 0 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+label{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:7px 0}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px;min-width:0}
+input[type=number]{width:96px;text-align:right}button{cursor:pointer}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line)}.bar i{display:block}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap}
+.big{font:700 1.7rem 'Gowun Batang',serif}small,.sub{color:var(--sub)}a{color:var(--blue)}.warn{border-left:5px solid var(--red)}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px}.mo{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card);min-height:96px;font-size:13px;line-height:1.45}
+.mo b{display:block;margin-bottom:3px}.mo.key{border-color:var(--red);border-width:2px}.ev{display:block}.ev.d{text-decoration:line-through;color:var(--sub)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:4px;margin:4px 0 8px}.mgrid label{display:block;margin:0;font-size:12px;color:var(--sub)}.mgrid input{width:100%}
+.p0{border-left:4px solid var(--red)}.p1{border-left:4px solid var(--blue)}.chk{display:flex;justify-content:flex-start;gap:8px}
+</style></head><body>
+<nav id="nav"></nav>
+<main>
+<h1>쀼장부</h1>
+<p class="sub">2027년 3월 동거, 12월 결혼을 앞둔 우리의 돈 관리. 금액 단위는 만원이고 처음 들어 있는 숫자는 예시예요. 입력한 내용은 이 기기의 브라우저에 저장돼요.</p>
+<div class="box"><b>대한민국 세법·복지 정보 최근 업데이트: 2026년 12월 20일 확인</b><br><small>2026년 세법개정안(12/2 국회 본회의 통과)과 2027년 예산, 2027년 4대보험 요율 기준이에요. 고용보험·장기요양 요율, 혼인지원금 신청 방법은 확정 전이라 바뀔 수 있어요.</small></div>
+
+<section id="s-plan"><h2>일정표와 우리의 할 일</h2>
+<div class="box warn"><b>먼저 정할 것: 혼인신고 날짜</b><br>2026년 12월 31일까지 신고하면 혼인세액공제(1인 50만원, 낼 세금이 있어야 받음), 2027년 신고분은 혼인지원금(부부 100만원, 소득 무관, 2027년 하반기 지급 목표)이에요. 금액이 같아 세액공제 때문에 서두를 필요는 없어요. 3월 동거 때 신혼 전세대출이 필요하면 신고를 앞당기는 것을 검토하세요.</div>
+<p></p><div class="cal" id="cal"></div><p></p><div class="box" id="todo"></div></section>
+
+<section id="s-inc"><h2>소득</h2><div class="box"><small>항목마다 ‘월평균’ 또는 ‘월별’ 입력을 고를 수 있어요. 월급·상여금·복지포인트는 과세, 식대 같은 비과세는 세금 계산에서 빠져요.</small><div class="scroll"><table><tbody id="inc"></tbody></table></div><button data-add="inc">소득 항목 추가</button></div></section>
+
+<section id="s-ex"><h2>지출</h2><div class="box"><div class="scroll"><table><tbody id="ex"></tbody></table></div><button data-add="ex">지출 항목 추가</button>
+<label>공동지출 나누는 법<select id="split"><option value="income">실수령액 비율대로</option><option value="half">반반</option></select></label></div></section>
+
+<section id="s-as"><h2>우리의 자산</h2><div class="box"><div class="scroll"><table><tbody id="as"></tbody></table></div><button data-add="as">자산 항목 추가</button><div id="asSum"></div></div></section>
+
+<section id="s-sum"><h2>우리 집 한 달</h2><div class="box" id="sum" aria-live="polite"></div></section>
+<section id="s-tax"><h2>2027년 세금·4대보험 추정</h2><div class="box"><div class="scroll"><table id="tax"></table></div>
+<small>연 단위 간이 추정. 본인 기본공제, 4대보험, 근로소득·표준세액공제, 월세공제만 반영했고 카드·연금·청약 공제는 뺐어요. 국민연금 5%, 건강보험 3.595%, 장기요양은 건보료의 13.9%, 고용보험 1.0%(인상 예정안). 실제 월급명세서와 다를 수 있어요.</small></div></section>
+
+<section id="s-ben"><h2>우리가 받을 수 있을까</h2><div class="box"><label>전세보증금 예정액<input type="number" id="dep"></label><div class="scroll"><table id="ben"></table></div>
+<small>소득과 보증금만 본 1차 확인이에요. 무주택, 세대주, 순자산, 나이 요건은 <a href="https://enhuf.molit.go.kr" target="_blank" rel="noopener">기금e든든</a>과 서울주거포털에서 확인하세요. 서울 거주를 가정했어요.</small></div></section>
+
+<section id="s-name"><h2>명의·증여 가이드</h2><div class="box"><small>2026년 12월 20일 기준 조사 내용이에요. 일반 원칙이라 개별 사정에 따라 달라지니, 큰 금액이나 집 매매 전에는 세무사에게 확인하세요.</small>
+<details open><summary><b>1. 월세 계약과 이체는 누구 명의로?</b></summary><ul>
+<li><b>계약자 = 공제받을 사람</b>으로 정하세요. 공제는 본인 또는 기본공제대상자 명의 계약이어야 하고, 계약서 주소와 주민등록등본 주소가 같아야 해요(전입신고 필수).</li>
+<li><b>이체도 계약자 본인 계좌</b>에서 임대인 계좌로 보내고 내역을 남기세요. 상대 통장에서 보내면 증빙이 꼬일 수 있어요.</li>
+<li>누가 받을지는 <b>총급여 8,000만원 이하 무주택 세대주(요건을 갖춘 세대원 포함)</b> 중 낼 세금이 더 많은 쪽이 유리해요. 공제는 낸 세금까지만 돌려받아요. 총급여 5,500만원 이하는 공제율이 17%예요.</li>
+<li>2026년에 신설된 배우자 추가공제는 <b>주소가 다른 부부</b>가 각자 월세를 낼 때 해당돼요. 같은 집에 살면 한 집에 한 사람이 받는다고 보세요.</li>
+<li>결혼 전(3~12월)에는 법적 배우자가 아니라서 상대 몫 분담금은 ‘월세 분담’으로 이체 기록을 남기세요. 이 구간의 증여 해당 여부는 애매하니 확인을 권해요.</li></ul></details>
+<details><summary><b>2. 월세·생활비 통장과 카드는 누구 명의로?</b></summary><ul>
+<li><b>월세·공과금 통장</b>은 계약자 명의로 하고, 상대는 정해진 금액을 매달 이 통장으로 이체해 분담 기록을 만드세요.</li>
+<li><b>생활비 공동통장</b>은 세금 혜택과 무관해요. 같은 금액씩 넣고 쓰는 용도로만 쓰세요.</li>
+<li><b>카드 소득공제</b>는 총급여의 25%를 넘긴 부분부터 공제돼요. 한 사람 카드로만 몰아 쓰면 그 사람만 문턱을 넘고 다른 사람은 공제가 0이 될 수 있어요. 각자 문턱까지는 신용카드, 넘으면 체크카드·현금영수증으로 나눠 쓰세요. 소득이 있는 배우자의 카드 사용분은 합산되지 않는 것이 원칙이에요.</li></ul></details>
+<details><summary><b>3. 축의금은 어떻게 정산해야 증여세가 없을까?</b></summary><ul>
+<li><b>신랑·신부 지인이 낸 축의금</b>은 사회통념상 금액이면 본인 몫으로 보고 증여세가 없어요. 그 외는 혼주인 부모에게 귀속된 것으로 볼 수 있어요.</li>
+<li><b>부모님 하객 몫을 자녀가 받으면 증여</b>예요. 국세청도 부모 몫 축의금으로 신혼집 대출을 갚으면 과세 대상이라고 안내했어요.</li>
+<li><b>방명록과 접수대장을 원본으로 보관</b>하고, 우리 하객과 부모님 하객을 나눠 적으세요. 우리 몫은 우리 통장에, 부모님 몫은 부모님 통장에 두세요.</li>
+<li>부모님 몫을 받으려면 <b>혼인신고 전후 2년 안 증여 1억원 공제</b>(기본 5,000만원과 별도) 안에서 받고, 받은 달 말일부터 3개월 안에 증여세 신고를 해 두세요. 세금은 없지만 나중에 집 살 때 자금출처가 돼요.</li>
+<li>일상적인 혼수용품은 비과세지만 집·차·사치품은 아니에요.</li></ul></details>
+<details><summary><b>4. 나중에 집을 살 때 부부간 증여세를 피하려면?</b></summary><ul>
+<li><b>혼인신고 전에는 배우자 공제(10년 6억원)가 없어요.</b> 법적 부부가 되기 전에 상대 돈으로 큰 집을 사면 위험하니, 큰 매매는 혼인신고 후로 잡으세요.</li>
+<li><b>자금 부담 비율대로 지분을 등기</b>하세요. 각자 계좌에서 매도인에게 직접 이체하고 기록을 남기세요.</li>
+<li>한쪽이 대출을 받고 상대 지분까지 대신 갚으면 그 금액은 배우자 증여예요. <b>10년 합산 6억원 안이면 세금은 없지만</b> 이체 기록은 남겨야 해요.</li>
+<li>한도 안이어도 증여 신고를 해 두면 자금출처 설명이 쉬워요. 대신 쓴 금액만큼 10년 공제 한도는 줄어요.</li>
+<li>증여받은 부동산을 <b>10년 안에 팔면 이월과세</b>로 취득가액이 원래 가격으로 돌아가고, 부동산을 증여하면 취득세가 따로 나와요.</li></ul></details>
+<details><summary><b>5. 그 밖에 챙길 것</b></summary><ul>
+<li>부모님이 준 <b>생활비는 실제 생활비로 쓸 때만</b> 비과세예요. 모아서 집값에 쓰면 증여로 볼 수 있어요.</li>
+<li><b>돈의 출처 파일</b>을 만드세요: 급여통장 내역, 축의금 명단, 증여 신고서, 부부간 이체 내역, 대출 상환 내역.</li>
+<li><b>혼인신고일</b>은 신혼 전세대출, 혼인지원금, 증여공제(2년) 기준이 모두 달라져요. 날짜를 정할 때 함께 따져 보세요.</li>
+<li>월세 세액공제와 월세 현금영수증 소득공제는 동시에 받을 수 없어요. 세액공제 대상이 아니면 홈택스에서 월세 현금영수증을 신청하세요.</li></ul></details>
+<p><small>출처: <a href="https://www.imaeil.com/page/view/2026101518400608899" target="_blank" rel="noopener">매일신문, 축의금 증여세</a> · <a href="https://www.seoul.co.kr/news/plan/taxtech/2026/06/22/20260622500176" target="_blank" rel="noopener">서울신문, 방명록 보관</a> · <a href="https://enjoytax.net/blog/spouse-gift-deduction-carryover-taxation" target="_blank" rel="noopener">배우자 증여공제·이월과세</a> · <a href="https://theinfohunter.com/?p=1420" target="_blank" rel="noopener">월세공제 명의·주소 요건</a> · <a href="https://www.segye.com/newsView/20261216510778" target="_blank" rel="noopener">세계일보, 2026 귀속 월세 공제 변경</a>. 민간·언론 정리 자료가 포함돼 있어요.</small></p></div></section>
+
+<section id="s-law"><h2>2027년에 달라지는 것</h2><div class="box"><table>
+<tr><th>월세 공제</th><td>한도가 연 1,400만원으로 늘어요. 총급여 8,000만원 이하 무주택자, 공제율 15~17%(15~34세 청년은 17%). 2027년 1월 이후 낸 월세부터 적용.</td></tr>
+<tr><th>카드 공제</th><td>총급여 25%까지는 혜택 좋은 신용카드, 넘는 부분은 체크카드·현금영수증(30%). 대중교통 40% 우대는 2027년 사용분부터 없어지고 추가 한도도 줄어요.</td></tr>
+<tr><th>복지포인트</th><td>민간기업은 보통 과세 근로소득이에요. 공무원 등은 다를 수 있으니 급여명세서로 확인하세요.</td></tr>
+<tr><th>상여금</th><td>받는 달 원천징수가 커져도 연말정산에서 합산 정산돼요. 일부는 받자마자 저축하세요.</td></tr>
+<tr><th>양가 지원</th><td>혼인신고 전후 2년 안에 부모·조부모에게 받으면 1인당 1억원 추가 공제(기본 5,000만원과 별도). 증여세 신고와 계좌 기록을 남기세요.</td></tr>
+<tr><th>청년 적금</th><td>청년미래적금은 이자 비과세의 소득요건이 폐지돼요. 가입 나이와 정부기여금 조건은 은행에서 확인하세요.</td></tr>
+</table>
+<p><small>출처: <a href="https://view.asiae.co.kr/article/2026120108214584099" target="_blank" rel="noopener">아시아경제, 세법개정안</a> · <a href="https://funsoft.co.kr/changes/2027/" target="_blank" rel="noopener">2027년 달라지는 것</a> · <a href="https://weddingnews.net/news?id=269" target="_blank" rel="noopener">혼인지원금 예산</a> · <a href="https://studygov.kr/blog/20172-2027-4daebohum-yoyul-geunroja-budam/" target="_blank" rel="noopener">2027 4대보험 요율</a> · <a href="https://www.banksalad.com/articles/%EC%8B%A0%ED%98%BC%EB%B6%80%EB%B6%80-%EC%A0%84%EC%84%B8%EB%8C%80%EC%B6%9C-%EB%B2%84%ED%8C%80%EB%AA%A9-%EC%A2%85%EB%A5%98-%EA%B8%88%EB%A6%AC" target="_blank" rel="noopener">신혼 버팀목 조건</a>. 일부는 민간 정리 자료이니 신청 전 공식 공고로 확인하세요.</small></p></div></section>
+</main><script>
+const KEY='byujangbu-v2',M=[...Array(12).keys()],mk=a=>M.map(i=>a[i]||0);
+let S={nick:['신부','신랑'],
+inc:[{n:'월급',o:0,k:'월급',mode:'avg',avg:290,mo:mk([])},{n:'식대',o:0,k:'비과세',mode:'avg',avg:20,mo:mk([])},{n:'상여금',o:0,k:'상여금',mode:'mo',avg:0,mo:mk([0,0,0,0,0,150,0,0,0,0,0,150])},{n:'복지포인트',o:0,k:'복지포인트',mode:'mo',avg:0,mo:mk([100])},
+{n:'월급',o:1,k:'월급',mode:'avg',avg:330,mo:mk([])},{n:'식대',o:1,k:'비과세',mode:'avg',avg:20,mo:mk([])},{n:'상여금',o:1,k:'상여금',mode:'mo',avg:0,mo:mk([0,0,200,0,0,0,0,0,0,0,0,200])},{n:'복지포인트',o:1,k:'복지포인트',mode:'mo',avg:0,mo:mk([80])}],
+ex:[['월세',80],['관리비·공과금',20],['식비·생활용품',90],['통신비',14],['교통비',18],['보험료',30]].map(a=>({n:a[0],w:'공동',mode:'avg',avg:a[1],mo:mk([])})).concat([{n:'신부 용돈',w:'신부',mode:'avg',avg:60,mo:mk([])},{n:'신랑 용돈',w:'신랑',mode:'avg',avg:60,mo:mk([])}]),
+as:[{n:'입출금·예금',w:'신부',c:'예금·적금',v:1500},{n:'적금',w:'신랑',c:'예금·적금',v:2000},{n:'주식·ETF',w:'신랑',c:'투자',v:800},{n:'퇴직연금(IRP)',w:'신부',c:'연금·퇴직금',v:600},{n:'학자금대출',w:'신랑',c:'부채(대출)',v:500}],
+split:'income',dep:25000,done:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.inc)S=v}catch(e){}
+const $=i=>document.getElementById(i),f=v=>Math.round(v).toLocaleString('ko-KR')+'만원',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const amt=(e,m)=>+(e.mode=='avg'?e.avg:e.mo[m])||0,yr=e=>M.reduce((a,m)=>a+amt(e,m),0);
+const KI=['월급','상여금','복지포인트','비과세','기타(세금 제외)'],CAT=['예금·적금','투자','부동산·보증금','연금·퇴직금','기타','부채(대출)'];
+const T=[['2026-12','혼인신고 시점 결정','a'],['2026-12','2026 연말정산 자료 준비','a'],['2027-01','공동통장 개설, 생활비 분담 합의','b'],['2027-02','전세·월세 계약, 대출 상담','b'],['2027-03','동거 시작: 전입신고, 확정일자','k'],['2027-07','혼인지원금 신청 공고 확인','c'],['2027-09','양가 증여·결혼비용 계획 정리','c'],['2027-12','결혼식, 축의금과 예식비 정산','k'],['2028-01','첫 부부 연말정산 점검','d']];
+const CM=['2026-12','2027-01','2027-02','2027-03','2027-04','2027-05','2027-06','2027-07','2027-08','2027-09','2027-10','2027-11','2027-12','2028-01'];
+function calc(i){const its=S.inc.filter(x=>x.o==i),sum=k=>M.map(m=>its.filter(x=>x.k==k).reduce((a,x)=>a+amt(x,m),0)),
+tm=M.map((m,j)=>['월급','상여금','복지포인트'].reduce((a,k)=>a+sum(k)[j],0)),cm=M.map((m,j)=>its.reduce((a,x)=>a+amt(x,j),0)),t=tm.reduce((a,b)=>a+b,0),mm=t/12;
+const hi=mm*.03595*12,ins=Math.min(mm,659)*.05*12+hi+hi*.139+t*.01;
+const earn=Math.min(2000,t<=500?t*.7:t<=1500?350+(t-500)*.4:t<=4500?750+(t-1500)*.15:t<=10000?1200+(t-4500)*.05:1475+(t-10000)*.02),base=Math.max(0,t-earn-150-ins);
+const br=[[1400,.06,0],[5000,.15,126],[8800,.24,576],[15000,.35,1544],[30000,.38,1994],[1e9,.4,2594]].find(b=>base<=b[0]),ct=base*br[1]-br[2];
+const cr=ct<=130?ct*.55:71.5+(ct-130)*.3,lim=t<=3300?74:t<=7000?Math.max(66,74-(t-3300)*.008):t<=12000?Math.max(50,66-(t-7000)*.5):Math.max(20,50-(t-12000)*.5);
+return{t,cm,tm,ins,tax:Math.max(0,ct-Math.min(cr,lim)-13),cash:cm.reduce((a,b)=>a+b,0)}}
+function all(){const r=[calc(0),calc(1)],rent=S.ex.filter(e=>e.n.includes('월세')).reduce((a,e)=>a+yr(e),0),
+o=r.map(x=>x.t<=8000?Math.min(x.tax,Math.min(rent,1400)*(x.t<=5500?.17:.15)):0),w=o[0]>=o[1]?0:1;
+r.forEach((x,i)=>{x.rent=i==w?o[i]:0;x.local=(x.tax-x.rent)*1.1;x.ded=x.ins+x.local;x.net=x.cash-x.ded;x.nm=x.cm.map((c,j)=>c-(x.t?x.ded*x.tm[j]/x.t:0))});return r}
+function render(){const r=all(),netY=r[0].net+r[1].net,sh=S.split=='half'?.5:(netY?r[0].net/netY:.5),pct=sh*100;
+const exM=M.map(m=>{let j=0,o=[0,0];S.ex.forEach(e=>{const v=amt(e,m);if(e.w=='공동')j+=v;else o[e.w=='신부'?0:1]+=v});return{j,o,tot:j+o[0]+o[1]}}),exY=exM.reduce((a,x)=>a+x.tot,0),jY=exM.reduce((a,x)=>a+x.j,0),oY=[0,1].map(i=>exM.reduce((a,x)=>a+x.o[i],0));
+const left=(netY-exY)/12;
+$('sum').innerHTML=`<div class="big">월평균 ${left>=0?'남는 돈 '+f(left):'부족한 돈 '+f(-left)}</div><p>월평균 실수령 ${f(netY/12)}, 지출 ${f(exY/12)}, 저축률 ${netY?Math.round(left/(netY/12)*100):0}%</p>
+<div class="bar" role="img" aria-label="소득 비중"><i style="width:${pct}%;background:var(--red)"></i><i style="width:${100-pct}%;background:var(--blue)"></i></div>
+<div class="scroll"><table><tr><th></th><th class="n">실수령(월평균)</th><th class="n">공동 분담</th><th class="n">개인 지출</th><th class="n">남는 돈</th></tr>${[0,1].map(i=>{const s=i?1-sh:sh;return`<tr><td>${S.nick[i]}</td><td class="n">${f(r[i].net/12)}</td><td class="n">${f(jY*s/12)}</td><td class="n">${f(oY[i]/12)}</td><td class="n">${f((r[i].net-jY*s-oY[i])/12)}</td></tr>`}).join('')}</table></div>
+<p><b>2027년 월별</b></p><div class="scroll"><table><tr><th>월</th><th class="n">실수령 합계</th><th class="n">지출</th><th class="n">남는 돈</th></tr>${M.map(m=>{const n=r[0].nm[m]+r[1].nm[m];return`<tr><td>${m+1}월</td><td class="n">${f(n)}</td><td class="n">${f(exM[m].tot)}</td><td class="n" style="color:var(${n-exM[m].tot>=0?'--blue':'--red'})">${f(n-exM[m].tot)}</td></tr>`}).join('')}</table></div>
+<small>복지포인트는 현금이 아니라서 실제 통장 잔액은 이보다 적을 수 있어요. 비상금은 ${f(exY/4)}(지출 3개월치)부터 모으세요. 월별 실수령은 연간 세금·보험료를 과세 소득 비율로 나눈 추정치예요.</small>`;
+const row=(k,g)=>`<tr><th>${k}</th>${r.map(x=>`<td class="n">${f(g(x))}</td>`).join('')}</tr>`;
+$('tax').innerHTML=`<tr><th>연간</th><th class="n">${S.nick[0]}</th><th class="n">${S.nick[1]}</th></tr>`+row('과세 총급여',x=>x.t)+row('4대보험',x=>x.ins)+row('소득세+지방세',x=>x.local)+row('월세공제 절세',x=>x.rent*1.1)+row('연 실수령(비과세 포함)',x=>x.net);
+const sum=r[0].t+r[1].t,mn=Math.min(r[0].t,r[1].t),mx=Math.max(r[0].t,r[1].t),d=+S.dep||0;
+const b=[['신혼부부 버팀목 전세',(sum<=7500||mn<=5000)&&d<=40000,'합산 7,500만원 이하(넘어도 신청인 5,000만원 이하면 가산금리로 가능), 보증금 4억 이하, 한도 2.5억, 연 1.9~3.3%. 혼인신고 또는 3개월 내 결혼 예정'],['신혼 디딤돌(집 구입)',sum<=8500,'합산 8,500만원 이하, 주택 6억 이하, 한도 3.2억, 연 2.85~4.15%'],['서울 신혼 전세 이자지원',sum<=13000&&d<=70000,'합산 1.3억 이하, 보증금 7억 이하, 대출 3억까지. 예비부부는 6개월 내 결혼 예정'],['월세 세액공제',mn<=8000&&mx>0,'총급여 8,000만원 이하인 계약자']];
+$('ben').innerHTML=b.map(x=>`<tr><th>${x[0]}</th><td style="white-space:nowrap;color:var(${x[1]?'--blue':'--red'})"><b>${x[1]?'검토 가능':'기준 초과'}</b></td><td>${x[2]}</td></tr>`).join('');
+const cs={},ws={신부:0,신랑:0,공동:0};let nw=0;S.as.forEach(a=>{const v=(+a.v||0)*(a.c.startsWith('부채')?-1:1);cs[a.c]=(cs[a.c]||0)+v;ws[a.w]+=v;nw+=v});
+$('asSum').innerHTML=`<p class="big">순자산 ${f(nw)}</p><div class="scroll"><table>${CAT.filter(c=>cs[c]).map(c=>`<tr><td>${c}</td><td class="n">${f(cs[c])}</td></tr>`).join('')}<tr><th>소유자별</th><td class="n">${S.nick[0]} ${f(ws.신부)} · ${S.nick[1]} ${f(ws.신랑)} · 공동 ${f(ws.공동)}</td></tr></table></div>`;
+$('cal').innerHTML=CM.map(c=>{const ev=T.map((t,i)=>[t,i]).filter(x=>x[0][0]==c),k=ev.some(x=>x[0][2]=='k');return`<div class="mo${k?' key':''}"><b>${c.slice(0,4)}.${c.slice(5)}${c=='2027-03'?' 동거':c=='2027-12'?' 결혼':''}</b>${ev.map(x=>`<span class="ev${S.done[x[1]]?' d':''}">${esc(x[0][1])}</span>`).join('')}</div>`}).join('');
+try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const sel=(o,v,a)=>`<select ${a}>${o.map(x=>`<option${x==v?' selected':''}>${x}</option>`).join('')}</select>`;
+function form(){
+const mg=(l,i,e)=>`<tr><td colspan="6"><div class="mgrid">${M.map(m=>`<label>${m+1}월<input type="number" data-l="${l}" data-i="${i}" data-m="${m}" value="${e.mo[m]}"></label>`).join('')}</div></td></tr>`;
+const head=(l,i,e,extra)=>`<td><input aria-label="항목명" data-l="${l}" data-i="${i}" data-k="n" value="${esc(e.n)}" style="width:100%"></td>${extra}<td>${sel(['월평균','월별'],e.mode=='avg'?'월평균':'월별',`aria-label="입력 방식" data-l="${l}" data-i="${i}" data-k="mode"`)}</td><td class="n">${e.mode=='avg'?`<input type="number" aria-label="월평균" data-l="${l}" data-i="${i}" data-k="avg" value="${e.avg}">`:`<small>연 ${f(yr(e))}</small>`}</td><td><button data-del="${l}:${i}" aria-label="삭제">×</button></td>`;
+$('inc').innerHTML=S.inc.map((e,i)=>`<tr class="p${e.o}">`+head('inc',i,e,`<td>${sel(S.nick,S.nick[e.o],`aria-label="소유자" data-l="inc" data-i="${i}" data-k="o"`)}</td><td>${sel(KI,e.k,`aria-label="종류" data-l="inc" data-i="${i}" data-k="k"`)}</td>`)+'</tr>'+(e.mode=='avg'?'':mg('inc',i,e))).join('');
+$('ex').innerHTML=S.ex.map((e,i)=>'<tr>'+head('ex',i,e,`<td>${sel(['공동','신부','신랑'],e.w,`aria-label="부담" data-l="ex" data-i="${i}" data-k="w"`)}</td><td></td>`)+'</tr>'+(e.mode=='avg'?'':mg('ex',i,e))).join('');
+$('as').innerHTML=S.as.map((e,i)=>`<tr><td><input aria-label="자산명" data-l="as" data-i="${i}" data-k="n" value="${esc(e.n)}" style="width:100%"></td><td>${sel(['신부','신랑','공동'],e.w,`aria-label="소유자" data-l="as" data-i="${i}" data-k="w"`)}</td><td>${sel(CAT,e.c,`aria-label="분류" data-l="as" data-i="${i}" data-k="c"`)}</td><td class="n"><input type="number" aria-label="금액" data-l="as" data-i="${i}" data-k="v" value="${e.v}"></td><td><button data-del="as:${i}" aria-label="삭제">×</button></td></tr>`).join('');
+$('todo').innerHTML=T.map((t,i)=>`<label class="chk"><input type="checkbox" data-t="${i}" ${S.done[i]?'checked':''}><span><b>${t[0]}</b> ${esc(t[1])}</span></label>`).join('')}
+document.addEventListener('input',ev=>{const t=ev.target,d=t.dataset;if(d.t!=null){S.done[d.t]=t.checked;render();return}
+if(t.id){S[t.id]=t.type=='number'?+t.value:t.value;render();return}if(!d.l)return;const e=S[d.l][d.i];let v=t.type=='number'?+t.value:t.value;
+if(d.m!=null)e.mo[d.m]=v;else{if(d.k=='mode')v=v=='월평균'?'avg':'mo';if(d.k=='o')v=S.nick.indexOf(v);e[d.k]=v}
+if(['mode','o','k','w','c'].includes(d.k)){form();}render()});
+document.addEventListener('click',ev=>{const t=ev.target,d=t.dataset;
+if(d.add){const l=d.add;S[l].push(l=='inc'?{n:'새 소득',o:0,k:'월급',mode:'avg',avg:0,mo:mk([])}:l=='ex'?{n:'새 지출',w:'공동',mode:'avg',avg:0,mo:mk([])}:{n:'새 자산',w:'공동',c:'예금·적금',v:0})}
+else if(d.del){const[l,i]=d.del.split(':');S[l].splice(+i,1)}else if(d.go){$(d.go).scrollIntoView({behavior:'smooth'});return}else return;form();render()});
+$('nav').innerHTML=[['s-plan','일정·할 일'],['s-inc','소득'],['s-ex','지출'],['s-as','자산'],['s-sum','한 달 요약'],['s-tax','세금'],['s-ben','혜택'],['s-name','명의·증여'],['s-law','세법 정리']].map(x=>`<button data-go="${x[0]}">${x[1]}</button>`).join('');
+['split','dep'].forEach(k=>$(k).value=S[k]);form();render();
+</script></body></html>
